@@ -1,33 +1,56 @@
+// import { Routes, Route } from "react-router-dom";
+// import Navbar from "./components/Navbar";
+// import Footer from "./components/Footer";
+// import Home from "./pages/Home";
+// import Books from "./pages/Books";
+// import Admin from "./pages/Admin";
+// // import NotFound from "./pages/NotFound";
 
-import './App.css'
+// function App() {
+//   return (
+//     <>
+//       <Navbar />
+
+//       {/* padding top because navbar is fixed */}
+//       <div className="pt-24 min-h-screen">
+//         <Routes>
+//           <Route path="/" element={<Home />} />
+//           <Route path="/books" element={<Books />} />
+//           <Route path="/admin" element={<Admin />} />
+//           {/* <Route path="*" element={<NotFound />} /> */}
+//         </Routes>
+//       </div>
+
+//       <Footer />
+//     </>
+//   );
+// }
+
+// export default App;
+
+import { Routes, Route } from "react-router-dom";
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Books from './pages/Books';
+import Admin from './pages/Admin';
+import NotFound from './pages/PageNotFound';
 
 function App() {
-
-
   return (
-    <>
-      {/* <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="min-h-screen flex flex-col bg-[#fafaf8]">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/books" element={<Books />} />
+            <Route path="/admin" element={<Admin />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p> */}
-    </>
-  )
+  );
 }
 
-export default App
+export default App;
