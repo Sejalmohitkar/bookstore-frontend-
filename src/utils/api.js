@@ -20,11 +20,22 @@ api.interceptors.response.use(
   }
 );
 
+// export const booksAPI = {
+
+// getAll: (params = {}) => api.get("/books", { params }),
+//   getBestsellers: (limit = 8) => api.get('/books/bestsellers', { params: { limit } }),
+//   getById: (id) => api.get(`/books/${id}`),
+//   create: (data) => api.post('/books', data),
+//   update: (id, data) => api.put(`/books/${id}`, data),
+//   delete: (id) => api.delete(`/books/${id}`),
+// };
+
 export const booksAPI = {
-  getAll: (params = {}) => api.get('/books', { params }),
-  getBestsellers: (limit = 8) => api.get('/books/bestsellers', { params: { limit } }),
+  getAll: (params = {}) => api.get("/books", { params }),
+  getBestsellers: (limit = 8) =>
+    api.get("/books/bestsellers", { params: { limit } }),
   getById: (id) => api.get(`/books/${id}`),
-  create: (data) => api.post('/books', data),
+  create: (data) => api.post("/books", data),
   update: (id, data) => api.put(`/books/${id}`, data),
   delete: (id) => api.delete(`/books/${id}`),
 };

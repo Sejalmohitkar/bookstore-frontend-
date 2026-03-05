@@ -28,6 +28,7 @@ export default function Navbar() {
               style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.18em' }}>
               CROSSWORD
             </span>
+            {/* <image scr="https://www.crossword.in/" alt="logo" className='w-9'/> */}
           </Link>
 
           {/* Nav Links - desktop */}

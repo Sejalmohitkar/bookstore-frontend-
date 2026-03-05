@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-// import { booksAPI } from '../utils/api';
+import { booksAPI } from '../utils/api';
 import HeroBanner from '../../src/components/HeroBanner';
 import BestSellerSection from '../../src/components/BestSellerSection';
 import BookCard from '../../src/components/BookCard';
 import { SkeletonCard } from '../../src/components/UI';
+
 
 const CATEGORIES = [
   { label: 'Fiction', emoji: '📖' },
@@ -26,24 +27,46 @@ export default function Home() {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
+  // useEffect(() => {
+  //   const fetchData = async () => {
+  //     try {
+  //       setLoading(true);
+  //       const [bsRes, allRes] = await Promise.all([
+  //         booksAPI.getBestsellers(5),
+  //         booksAPI.getAll({ limit: 5, page: 1 }),
+  //       ]);
+  //       setBestsellers(bsRes.data || []);
+  //       setAllBooks(allRes.data || []);
+  //     } catch (err) {
+  //       setError(err.message);
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchData();
+  // }, []);
+
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const [bsRes, allRes] = await Promise.all([
-        //   booksAPI.getBestsellers(5),
-        //   booksAPI.getAll({ limit: 5, page: 1 }),
-        ]);
-        setBestsellers(bsRes.data || []);
-        setAllBooks(allRes.data || []);
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-  }, []);
+  const fetchData = async () => {
+    try {
+      setLoading(true);
+
+      const [bsRes, allRes] = await Promise.all([
+        booksAPI.getBestsellers(5),
+        booksAPI.getAll({ limit: 5, page: 1 }),
+      ]);
+
+      setBestsellers(bsRes.data || []);
+      setAllBooks(allRes.data || []);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchData();
+}, []);
 
   return (
     <div className="bg-white">

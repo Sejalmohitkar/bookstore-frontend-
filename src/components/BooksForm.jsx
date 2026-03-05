@@ -34,13 +34,51 @@ export default function BookForm({ book, onSubmit, onCancel, isLoading }) {
 
   const validate = () => {
     const errs = {};
-    if (!form.title.trim()) errs.title = 'Title is required';
+    if (!form.title.trim()) ;
     if (!form.author.trim()) errs.author = 'Author is required';
     if (!form.price || isNaN(form.price) || Number(form.price) < 0) errs.price = 'Valid price is required';
     if (!form.category) errs.category = 'Category is required';
     if (form.rating && (isNaN(form.rating) || form.rating < 0 || form.rating > 5)) errs.rating = 'Rating must be 0-5';
     return errs;
   };
+
+//   const validate = () => {
+//   const errs = {};
+//   const trimmedTitle = form.title.trim();
+
+//   // ✅ Title Validation
+//   if (!trimmedTitle) {
+//     errs.title = "Title is required";
+//   } 
+//   else if (trimmedTitle.split(/\s+/).length < 5) {
+//     errs.title = "Title must contain at least five words";
+//   }
+
+//   // ✅ Author Validation
+//   if (!form.author.trim()) {
+//     errs.author = "Author is required";
+//   }
+
+//   // ✅ Price Validation
+//   if (!form.price || isNaN(form.price) || Number(form.price) < 0) {
+//     errs.price = "Valid price is required";
+//   }
+
+//   // ✅ Category Validation
+//   if (!form.category) {
+//     errs.category = "Category is required";
+//   }
+
+//   // ✅ Rating Validation
+//   if (
+//     form.rating &&
+//     (isNaN(form.rating) || form.rating < 0 || form.rating > 5)
+//   ) {
+//     errs.rating = "Rating must be 0-5";
+//   }
+
+//   return errs;
+// };
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;

@@ -1,9 +1,13 @@
-import { useState, useEffect, useCallback } from 'react';
-import { booksAPI } from '../utils/api';
-import BookCard from '../../src/components/BookCard';
-import BookForm from '../../src/components/BooksForm';
-import Pagination from '../../src/components/BestSellerSection';
-import { LoadingSpinner, ErrorMessage, EmptyState } from '../../src/components/UI';
+import { useState, useEffect, useCallback } from "react";
+import { booksAPI } from "../utils/api";
+import BookCard from "../../src/components/BookCard";
+import BookForm from "../../src/components/BooksForm";
+import Pagination from "../../src/components/BestSellerSection";
+import {
+  LoadingSpinner,
+  ErrorMessage,
+  EmptyState,
+} from "../../src/components/UI";
 
 export default function Admin() {
   const [books, setBooks] = useState([]);
@@ -13,12 +17,16 @@ export default function Admin() {
   const [showForm, setShowForm] = useState(false);
   const [editingBook, setEditingBook] = useState(null);
   const [toast, setToast] = useState(null);
-  const [pagination, setPagination] = useState({ total: 0, totalPages: 1, currentPage: 1 });
+  const [pagination, setPagination] = useState({
+    total: 0,
+    totalPages: 1,
+    currentPage: 1,
+  });
   const [currentPage, setCurrentPage] = useState(1);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState("");
   const [deleteConfirm, setDeleteConfirm] = useState(null);
 
-  const showToast = (message, type = 'success') => {
+  const showToast = (message, type = "success") => {
     setToast({ message, type });
     setTimeout(() => setToast(null), 3500);
   };
@@ -30,8 +38,13 @@ export default function Admin() {
       const params = { page: currentPage, limit: 12 };
       if (search) params.search = search;
       const res = await booksAPI.getAll(params);
-      setBooks(res.data || []);
-      setPagination({ total: res.total, totalPages: res.totalPages, currentPage: res.currentPage });
+
+      setBooks(res.data || []); // 👈 books array
+      setPagination({
+        total: res.total,
+        totalPages: res.totalPages,
+        currentPage: res.currentPage,
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -39,23 +52,25 @@ export default function Admin() {
     }
   }, [currentPage, search]);
 
-  useEffect(() => { fetchBooks(); }, [fetchBooks]);
+  useEffect(() => {
+    fetchBooks();
+  }, [fetchBooks]);
 
   const handleSubmit = async (formData) => {
     try {
       setFormLoading(true);
       if (editingBook) {
         await booksAPI.update(editingBook._id, formData);
-        showToast('✅ Book updated successfully!');
+        showToast("✅ Book updated successfully!");
       } else {
         await booksAPI.create(formData);
-        showToast('✅ Book added successfully!');
+        showToast("✅ Book added successfully!");
       }
       setShowForm(false);
       setEditingBook(null);
       fetchBooks();
     } catch (err) {
-      showToast(`❌ ${err.message}`, 'error');
+      showToast(`❌ ${err.message}`, "error");
     } finally {
       setFormLoading(false);
     }
@@ -64,18 +79,18 @@ export default function Admin() {
   const handleDelete = async (id) => {
     try {
       await booksAPI.delete(id);
-      showToast('🗑️ Book deleted successfully!');
+      showToast("🗑️ Book deleted successfully!");
       setDeleteConfirm(null);
       fetchBooks();
     } catch (err) {
-      showToast(`❌ ${err.message}`, 'error');
+      showToast(`❌ ${err.message}`, "error");
     }
   };
 
   const openEdit = (book) => {
     setEditingBook(book);
     setShowForm(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const closeForm = () => {
@@ -84,12 +99,14 @@ export default function Admin() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 ">
       {/* Toast */}
       {toast && (
-        <div className={`fixed top-20 right-4 z-50 px-5 py-3.5 rounded-xl shadow-xl text-white text-sm font-medium transition-all duration-300 ${
-          toast.type === 'error' ? 'bg-red-500' : 'bg-green-600'
-        }`}>
+        <div
+          className={`fixed top-20 right-4 z-50 px-5 py-3.5 rounded-xl shadow-xl text-white text-sm font-medium transition-all duration-300 ${
+            toast.type === "error" ? "bg-red-500" : "bg-green-600"
+          }`}
+        >
           {toast.message}
         </div>
       )}
@@ -100,13 +117,23 @@ export default function Admin() {
           <div className="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl">
             <div className="text-center">
               <div className="text-4xl mb-3">🗑️</div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Delete Book?</h3>
-              <p className="text-gray-500 text-sm mb-6">This action cannot be undone.</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">
+                Delete Book?
+              </h3>
+              <p className="text-gray-500 text-sm mb-6">
+                This action cannot be undone.
+              </p>
               <div className="flex gap-3">
-                <button onClick={() => setDeleteConfirm(null)} className="btn-secondary flex-1 justify-center">
+                <button
+                  onClick={() => setDeleteConfirm(null)}
+                  className="btn-secondary flex-1 justify-center"
+                >
                   Cancel
                 </button>
-                <button onClick={() => handleDelete(deleteConfirm)} className="btn-danger flex-1">
+                <button
+                  onClick={() => handleDelete(deleteConfirm)}
+                  className="btn-danger flex-1"
+                >
                   Yes, Delete
                 </button>
               </div>
@@ -118,13 +145,22 @@ export default function Admin() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8 flex-wrap gap-4">
         <div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <h1
+            className="text-3xl sm:text-4xl font-bold text-gray-900"
+            style={{ fontFamily: "Playfair Display, serif" }}
+          >
             Admin Panel
           </h1>
           <p className="text-gray-500 mt-1">Manage your book catalog</p>
         </div>
         {!showForm && (
-          <button onClick={() => { setShowForm(true); setEditingBook(null); }} className="btn-primary">
+          <button
+            onClick={() => {
+              setShowForm(true);
+              setEditingBook(null);
+            }}
+            className="btn-primary"
+          >
             ➕ Add New Book
           </button>
         )}
@@ -133,11 +169,18 @@ export default function Admin() {
       {/* Stats bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-8">
         {[
-          { label: 'Total Books', value: pagination.total, icon: '📚' },
-          { label: 'Current Page', value: `${pagination.currentPage} / ${pagination.totalPages}`, icon: '📄' },
-          { label: 'Status', value: 'Online', icon: '🟢' },
-        ].map(stat => (
-          <div key={stat.label} className="bg-white rounded-xl border border-gray-100 px-5 py-4 flex items-center gap-3">
+          { label: "Total Books", value: pagination.total, icon: "📚" },
+          {
+            label: "Current Page",
+            value: `${pagination.currentPage} / ${pagination.totalPages}`,
+            icon: "📄",
+          },
+          { label: "Status", value: "Online", icon: "🟢" },
+        ].map((stat) => (
+          <div
+            key={stat.label}
+            className="bg-white rounded-xl border border-gray-100 px-5 py-4 flex items-center gap-3"
+          >
             <span className="text-2xl">{stat.icon}</span>
             <div>
               <p className="text-xs text-gray-500">{stat.label}</p>
@@ -150,8 +193,11 @@ export default function Admin() {
       {/* Add/Edit Form */}
       {showForm && (
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
-          <h2 className="text-xl font-bold text-gray-900 mb-6" style={{ fontFamily: 'Playfair Display, serif' }}>
-            {editingBook ? `✏️ Edit: ${editingBook.title}` : '➕ Add New Book'}
+          <h2
+            className="text-xl font-bold text-gray-900 mb-6"
+            style={{ fontFamily: "Playfair Display, serif" }}
+          >
+            {editingBook ? `✏️ Edit: ${editingBook.title}` : "➕ Add New Book"}
           </h2>
           <BookForm
             book={editingBook}
@@ -168,11 +214,14 @@ export default function Admin() {
           type="text"
           placeholder="Search books..."
           value={search}
-          onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setCurrentPage(1);
+          }}
           className="input-field flex-1 max-w-md"
         />
         {search && (
-          <button onClick={() => setSearch('')} className="btn-secondary">
+          <button onClick={() => setSearch("")} className="btn-secondary">
             Clear
           </button>
         )}
@@ -184,11 +233,14 @@ export default function Admin() {
       ) : error ? (
         <ErrorMessage message={error} onRetry={fetchBooks} />
       ) : books.length === 0 ? (
-        <EmptyState title="No books found" description="Add your first book using the button above." />
+        <EmptyState
+          title="No books found"
+          description="Add your first book using the button above."
+        />
       ) : (
         <>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-5">
-            {books.map(book => (
+            {books.map((book) => (
               <BookCard
                 key={book._id}
                 book={book}
@@ -201,7 +253,10 @@ export default function Admin() {
           <Pagination
             currentPage={pagination.currentPage}
             totalPages={pagination.totalPages}
-            onPageChange={(page) => { setCurrentPage(page); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            onPageChange={(page) => {
+              setCurrentPage(page);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
           />
         </>
       )}
