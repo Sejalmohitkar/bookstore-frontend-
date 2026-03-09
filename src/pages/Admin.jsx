@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { booksAPI } from "../utils/api";
-import BookCard from "../../src/components/BookCard";
 import BookForm from "../../src/components/BooksForm";
-import Pagination from "../../src/components/BestSellerSection";
+// import Pagination from "../../src/components/BestSellerSection";
 import {
   LoadingSpinner,
   ErrorMessage,
@@ -239,25 +238,97 @@ export default function Admin() {
         />
       ) : (
         <>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-5">
-            {books.map((book) => (
-              <BookCard
-                key={book._id}
-                book={book}
-                isAdmin={true}
-                onEdit={openEdit}
-                onDelete={(id) => setDeleteConfirm(id)}
-              />
-            ))}
-          </div>
-          <Pagination
+
+          <div className="overflow-x-auto bg-white rounded-xl border border-gray-200 shadow-sm">
+  <table className="min-w-full text-sm text-left">
+    
+    {/* Table Header */}
+    <thead className="bg-gray-100 text-gray-700 uppercase text-xs">
+      <tr>
+        <th className="px-4 py-3">Image</th>
+        <th className="px-4 py-3">Title</th>
+        <th className="px-4 py-3">Author</th>
+        <th className="px-4 py-3">Category</th>
+        <th className="px-4 py-3">Price</th>
+        <th className="px-4 py-3">Rating</th>
+        <th className="px-4 py-3 text-center">Actions</th>
+      </tr>
+    </thead>
+
+    {/* Table Body */}
+    <tbody className="divide-y">
+      {books.map((book) => (
+        <tr key={book._id} className="hover:bg-gray-50">
+
+          {/* Image */}
+          <td className="px-4 py-3">
+            <img
+              src={book.image}
+              alt={book.title}
+              className="w-14 h-20 object-cover rounded"
+            />
+          </td>
+
+          {/* Title */}
+          <td className="px-4 py-3 font-medium text-gray-900">
+            {book.title}
+          </td>
+
+          {/* Author */}
+          <td className="px-4 py-3 text-gray-600">
+            {book.author}
+          </td>
+
+          {/* Category */}
+          <td className="px-4 py-3 text-gray-600">
+            {book.category}
+          </td>
+
+          {/* Price */}
+          <td className="px-4 py-3 font-semibold">
+            ₹{book.price}
+          </td>
+
+          {/* Rating */}
+          <td className="px-4 py-3">
+            ⭐ {book.rating || "N/A"}
+          </td>
+
+          {/* Actions */}
+          <td className="px-4 py-3 flex gap-3 justify-center">
+
+            {/* Edit */}
+            <button
+              onClick={() => openEdit(book)}
+              className="text-blue-600 hover:text-blue-800 text-lg"
+              title="Edit Book"
+            >
+              ✏️
+            </button>
+
+            {/* Delete */}
+            <button
+              onClick={() => setDeleteConfirm(book._id)}
+              className="text-red-600 hover:text-red-800 text-lg"
+              title="Delete Book"
+            >
+              🗑️
+            </button>
+
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+          {/* <Pagination
             currentPage={pagination.currentPage}
             totalPages={pagination.totalPages}
             onPageChange={(page) => {
               setCurrentPage(page);
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
-          />
+          /> */}
         </>
       )}
     </div>
